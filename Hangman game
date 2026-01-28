@@ -1,0 +1,89 @@
+import random
+stages = [
+    """
+     +---+
+         |
+         |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+         |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+     |   |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+    /|   |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+    /|\\  |
+         |
+        ===
+    """,
+    """
+     +---+
+     O   |
+    /|\\  |
+    /    |
+        ===
+    """,
+    """
+     +---+
+     O   |
+    /|\\  |
+    / \\  |
+        ===
+    """
+]
+
+
+word_list = ["apple", "banana", "mango", "orange", "pineapple"]
+
+Lives = 6
+
+chosen_word = random.choice(word_list)
+print(chosen_word)   # for testing
+
+display = []
+for i in range(len(chosen_word)):
+    display.append("_")
+
+game_over = False
+
+while not game_over:
+    Guess_letter = input("enter the guess letter: ").lower()
+
+    for position in range(len(chosen_word)):
+        letter = chosen_word[position]
+        if letter == Guess_letter:
+            display[position] = Guess_letter
+
+    print(display)
+
+    if Guess_letter not in chosen_word:
+        Lives -= 1
+
+    if Lives == 0:
+        game_over = True
+        print("you lose")
+
+    if "_" not in display:
+        game_over = True
+        print("you win")
+
+    print(stages[Lives])
